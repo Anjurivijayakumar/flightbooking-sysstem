@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Delete Flight</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<style>
+    /* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #bdffff;
+    color: #333;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    color: #e74c3c;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+h1 i {
+    color: #e74c3c;
+    margin-right: 10px;
+}
+
+/* Form Styling */
+.flight-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Form Group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    color: #333;
+}
+
+input:focus {
+    border-color: #e74c3c;
+    outline: none;
+}
+
+.readonly {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* Error and Success Messages */
+.error-message {
+    color: red;
+    font-weight: bold;
+}
+
+.success-message {
+    color: green;
+    font-weight: bold;
+}
+
+/* Button */
+.btn-submit {
+    padding: 12px 20px;
+    background-color: #e74c3c;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: #c0392b;
+}
+
+/* Back Link */
+.back-link {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.back-link i {
+    margin-right: 10px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+</style>
+<body>
+    <div class="container">
+        <!-- Header with icon -->
+        <h1><i class="fas fa-trash-alt"></i> Delete Flight</h1>
+
+        <!-- Error and Success Messages -->
+        <p th:if="${error}" th:text="${error}" class="error-message"></p>
+        <p th:if="${success}" th:text="${success}" class="success-message"></p>
+
+        <!-- Delete Flight Form -->
+        <form th:action="@{/delete/{flight_number}(flight_number=${flight.flight_number})}" th:object="${flight}" method="post" class="flight-form">
+            <div class="form-group">
+                <label for="flight_number">Flight Number:</label>
+                <input type="number" th:field="*{flight_number}" id="flight_number" readonly class="readonly">
+            </div>
+            <div class="form-group">
+                <label for="source">Source:</label>
+                <input type="text" th:field="*{source}" id="source" readonly class="readonly">
+            </div>
+            <div class="form-group">
+                <label for="destination">Destination:</label>
+                <input type="text" th:field="*{destination}" id="destination" readonly class="readonly">
+            </div>
+            <div class="form-group">
+                <label for="departure_time">Departure Time:</label>
+                <input type="time" th:field="*{departure_time}" id="departure_time" readonly class="readonly">
+            </div>
+            <div class="form-group">
+                <label for="arrival_time">Arrival Time:</label>
+                <input type="time" th:field="*{arrival_time}" id="arrival_time" readonly class="readonly">
+            </div>
+            <div class="form-group">
+                <label for="price">Price:</label>
+                <input type="number" step="0.01" th:field="*{price}" id="price" readonly class="readonly">
+            </div>
+            
+            <!-- Delete Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Delete Flight</button>
+            </div>
+        </form>
+
+        <!-- Back Link -->
+        <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+</body>
+</html>
